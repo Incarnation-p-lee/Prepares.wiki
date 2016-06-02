@@ -1,0 +1,1 @@
+[IA 64-32 Interrupt](https://github.com/Incarnation-p-lee/Prepares/wiki/IA-64-32-Architecture-Interrupt)
