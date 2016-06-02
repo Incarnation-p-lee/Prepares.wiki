@@ -159,11 +159,36 @@ System level architecture consist of a set of __registers__, __data structures__
     7. __IRQ__ list
 
           IRQ | Priority | Use
-   -----------|-------------------------------------------------
+   -----------|----------|-----------------------------------------------------
            0  |     0    | Programmable Interval Timer
-           0  |     0    | Programmable Interval Timer
-           0  |     0    | Programmable Interval Timer
-           0  |     0    | Programmable Interval Timer
-           0  |     0    | Programmable Interval Timer
+           1  |     1    | Keyboard (PS2)
+           2  |     2    | Cascade / Internal
+           3  |    11    | Serial Port 1 (COM-1)
+           4  |    12    | Serial Port 2 (COM-2)
+           5  |    13    | Parallel Port 2 & 3 or Sound Card
+           6  |    14    | Floppy Disk
+           7  |    15    | Parallel Port 1, Printer or Secondary Sound Card
+           8  |     3    | Real-Time clock (RTC)
+           9  |     4    | ACPI on intel, Any on non-intel
+          10  |     5    | Any, eg. PCI / SCSI / NIC devices
+          11  |     6    | Any, eg. PCI / SCSI / NIC devices
+          12  |     7    | Mouse (PS2)
+          13  |     8    | FPU / Co-processor / Inter-processor
+          14  |     9    | Primary ATA
+          15  |    10    | Secondary ATA
+
+#####Interrupt Services Routine
+1. Referred to as __ISRs__, are the functions which executed when an interrupt occurs, platform sensitive.
+   1. Can be for an exception interrupt or software interrupt
+   2. Exceptions generally require some change of state in the program which was interrupted
+   3. Three types
+      1. Exception (also called a trap or fault)
+      2. Device notification usually handled as an __IRQ__, please see the __IRQs__ article)
+      3. Software interrupt (e.g system call) (also called a gate or trap gate)
+2. Most software is structured to handle exceptions separately from system calls and __IRQs__
+3. Kernel software often has separate methods for different exceptions and a single method for system calls (and possibly __IRQs__)
+4. X86 __ISR__ setup
+   1. In x86, ISR are configured by the __IDT__.
+   2. ISR routines have to be written in raw assembly code.
   
 -----------------------------
