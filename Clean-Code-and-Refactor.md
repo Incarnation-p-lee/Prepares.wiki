@@ -33,7 +33,7 @@
 #####Trace the program
 1. Code coverage, add focus test on your code.
 
-####Write API from user's opinion
+#####Write API from user's opinion
 1. Split valid return value and error code in API.
 2. _DO_ _NOT_ make API too complicated, if so, split this API to 2 APIs.
 3. Make parameter clean
@@ -67,5 +67,44 @@
 6. Clear code always result in error.
 7. Avoiding work-around
 8. Try good name.
+
+----------------------------
+
+###Questions when writing program:
+1. If build the debug version ?
+2. Fix bug or error in time ?
+3. Finish the unit test of the code you write ?
+4. Write focus test of new code added or echo change?
+5. Enable warning as error ?
+6. Perform code coverage in you program ?
+7. Committed the tricky part of your code ?
+8. Easy understand and maintained ?
+9. Used Undefined or implemented defined feature ?
+10. Checked the validity of parameters ?
+11. Exported function throw warning
+12. Static function assert
+13. Any hypothesize in function ?
+14. Assert for algorithm implementation ?
+15. Assert for abnormal situation ?
+16. Used secondary algorithm ?
+17. Initialed all data you allocated ?
+18. Related to random factor ?
+19. Build sub-system test ?
+20. Build sanity check ?
+21. Variable over-flow or down-flow ?
+22. Implemented your design 100% correctly ?
+23. Process more than one thing in a function ?
+24. Nested ? : ?
+25. Isolate the specific code ?
+26. Mixed different type of operation ?
+27. Invoked one function may return error code ?
+28. Passed data to static or global buffer ?
+29. Function implement depend on other function ?
+30. Used rarely used feature of language ?
+31. Too clear implementation of function ?
+32. Function easy for testing ?
+33. Merged error code and valid value in function output ?
+34. Exported function easy to understand ?
+35. Root caused the error ?
 
 ----------------------------
