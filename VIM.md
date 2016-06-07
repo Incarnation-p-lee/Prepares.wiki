@@ -107,3 +107,38 @@ e-{nr}	end of the matched pattern plus {nr} chars to the left
 2. Highlight arguments 
 
 --------------------------
+
+#####VIM CTRL
+
+```vim
+CTRL-[, End insert/replace mode
+CTRL-C, Quit insert mode
+CTRL-@, Insert previously inserted text and stop insert
+CTRL-A, Insert previously inserted text
+CTRL-S, lock screen
+CTRL-Q, Quit lock screen
+CTRL-W, delete the word before cursor
+CTRL-U, delete all entered chars in line
+CTRL-J, new line
+```
+
+----------------------
+
+#####VIM binary mode
+
+```vim
+vim -b xxx.bin
+%!xxd
+…
+%!xxd -r
+:wq
+```
+
+-----------------------------
+
+#####VIM () []
+```vim
+di(, di', di", delete the content of (), '' and "".
+da(, da', a",  delete the whole of (), '' and "".
+
+```
