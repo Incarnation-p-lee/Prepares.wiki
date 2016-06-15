@@ -118,3 +118,46 @@ For caller, it located sizeof(type) memory in stack, and pass the start address 
 ```
 
 -----------------------
+
+###Alignment in Structure
+The element align of structure always architecture dependency.
+```c
+
+#include <stdio.h>
+
+struct test {
+    unsigned a;
+    unsigned long long b;
+    struct test *c;
+    struct test *d;
+};
+
+int
+main(void)
+{
+    struct test t;
+
+    printf("t.a %p\n", &t.a);
+    printf("t.b %p\n", &t.b);
+    printf("t.c %p\n", &t.c);
+    printf("t.d %p\n", &t.d);
+
+    return 0;
+}
+
+for 32-bit
+t.a 0xffe2e84c
+t.b 0xffe2e850
+t.c 0xffe2e858
+t.d 0xffe2e85c
+
+for 64-bit
+t.a 0x7ffe30b55390
+t.b 0x7ffe30b55398
+t.c 0x7ffe30b553a0
+t.d 0x7ffe30b553a8
+
+```
+
+---------------------
+
