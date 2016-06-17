@@ -9,3 +9,5 @@ Welcome to the Prepares wiki!
 [Operation System Development](https://github.com/Incarnation-p-lee/Prepares/wiki/Operation-System-Development)
 
 [Development Tools](https://github.com/Incarnation-p-lee/Prepares/wiki/Development-Tools)
+
+[The Perl Programming Language](https://github.com/Incarnation-p-lee/Prepares/wiki/The-Perl-Programming-Language)
