@@ -11,3 +11,5 @@ Welcome to the Prepares wiki!
 [Development Tools](https://github.com/Incarnation-p-lee/Prepares/wiki/Development-Tools)
 
 [The Perl Programming Language](https://github.com/Incarnation-p-lee/Prepares/wiki/The-Perl-Programming-Language)
+
+[The Assembly Programming Language](https://github.com/Incarnation-p-lee/Prepares/wiki/The-Assembly-Programming-Language)
