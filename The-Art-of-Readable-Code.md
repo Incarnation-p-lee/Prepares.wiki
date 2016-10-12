@@ -394,7 +394,6 @@ bool overlaps_with(struct range *one, struct range *other);
 struct range {
     int begin;
     int end;
-
 };
 
 bool overlaps_with(struct range *one, struct range *other)
@@ -418,8 +417,113 @@ bool overlaps_with(struct range *one, struct range *other)
 
     return true;
 }
-
-
 ```
+
+Reduce unnecessary temporary variable, human cannot handle more than 4 things at a time
+
+```python
+now = datetime.datetime.now()
+root_message.last_view_time = now
+
+# do not split complicated expression
+# no addition information
+# used once
+
+root_message.last_view_time = datetime.datetime.now()
+```
+
+Less intermediate result
+
+![less intermediate](https://github.com/Incarnation-p-lee/Prepares/blob/master/images/Less%20intermediate.PNG)
+
+```javascript
+var remove_one = function (array, value_to_remove) {
+    var index_to_remove = null;
+    for (var i = 0; i < array.length; i += 1) {
+        if (array[i] == value_to_remove) {
+            index_to_remove = 1;
+            break;
+        }
+    }
+    if (index_to_remove != null) {
+        array.splice(index_to_remove, 1);
+    }
+};
+
+var remove_one = function (array, value_to_remove) {
+    for (var i = 0; i < array.length; i += 1) {
+        if (array[i] == value_to_remove) {
+            array.splice(i, 1);
+            return;
+        }
+    }
+};
+```
+
 -------------
 
+###Do one thing at a time
+
+![Do One Thing](https://github.com/Incarnation-p-lee/Prepares/blob/master/images/Do%20One%20Thing.PNG)
+
+location_info
+      
+       Field Name         |    Value
+--------------------------|-------------
+LocalityName              | Santa Monica
+SubAdministrativeAreaName | Log Angeles
+AdministrativeAreaName    | California
+CountryName               | USA
+
+"Santa Monica, USA"
+
+```javascript
+var place = location_info["LocalityName"];              // e.g. "Santa Monica"
+if (!place) {
+    place = location_info["SubAdministrativeAreaName"]; // e.g. "Log Angeles"
+}
+if {!place) {
+    place = location_info["Administrat1veAreaName"];    // e.g. "California"
+}
+if (!place) {
+    place = "Middle-of-Nowhere";
+}
+if (location_info["CountryName"]) {
+    place += ", " + location_info["CountryName"];       // e.g. "USA"
+} else {
+    place += ", Planet Earth";
+}
+return place;
+
+////////////////
+
+var town = location_info["LocalityNane"];               // e.g. "Santa Monica"
+var city = location_info["SubAdministrativeAreaName"];  // e.g. "Los Angeles"
+var state = location_info["AdministrativeAreaName"];    // e.g. "CA"
+var country = location_info["CuuntryName"];             // e.g. "USA"
+
+var first_half = "Middle-of-Nowhere";
+if (state && country !== 'USA') {
+    first_half = state;
+}
+if (city) {
+    first_ha1f = city;
+}
+if (town) {
+    first_half = town;
+}
+
+var second_half = "Planet Earth";
+if (country) {
+   second_half = country;
+}
+if (state && country === "USA") {
+   Second_half = state;
+}
+
+return first_half + ", " + second_half;
+```
+
+![#PNG Do One Thing Sample](https://github.com/Incarnation-p-lee/Prepares/blob/master/images/DO%20One%20Thing%20Sample.PNG)
+
+----------------
