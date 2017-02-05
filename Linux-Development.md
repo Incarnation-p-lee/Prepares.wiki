@@ -8,23 +8,18 @@ __localmodconfig__ will create a config file based on a on a working kernel conf
 ```shell
 make menuconfig
 make -j4
+make modules
 make modules_install
 cp -v arch/x86/boot/bzImage /boot/vmlinuz-3.10.10-lfs-7.4
 cp -v System.map /boot/System.map-3.10.10
 cp -v .config /boot/config-3.10.10
-sudo mkinitrdranfs -o 4.2.0-pli
+sudo mkinitrdranfs -o /boot/initrd.img-4.2.0-pli 4.2.0
 ```
 It will depend on /lib/modules/4.2.0-pli and /boot/config-4.2.0
 
 ### Grub config with this kernel
 ```		
-menuentry 'LINUX KERNEL VERSION 3.13.0' {
-    insmod ext2
-    set root=(hd0,1)
-    set timeout=5
-    linux   /boot/vmlinuz-4.2.0-pli root=/dev/sda1 ro
-    initrd  /boot/initrd.img-4.2.0-pli
-}
+sudo update-grub
 ```
 Network issue W: Possible missing firmware /lib/firmware/rtl_nic/rtl8107e-2.fw for module r8169
 ```shell
