@@ -117,3 +117,17 @@ Graph tensorflow/core/graph/graph.h
   - ToGraphDef()
  
 ```
+
+Graph can be executed by any node with feed, and the output node with fetch.
+![Partial Graph](https://pic1.zhimg.com/v2-6924ff81e755b24b500263ed76d73a3c_b.png)
+```
+result = sess.run(f, feed_dict = {c: input})
+```
+Graph partial execution will find the minimum-transitive-closure of feed and fetch node. That can be a kind of subgraph.
+1. Function RewriteGraphForExecution() generate the subgraph. (tensorflow/core/graph/subgraph.cc)
+2. Function PruneForReverseReachability() cut the graph to subgraph. (tensorflow/core/graph/algorithm.cc)
+
+###### Graph Device Allocation
+Each node of graph has one device number, indicate that the device will executing the node. Tensorflow has automatically algorithm for allocating devices.
+
+__Simple Placer__
