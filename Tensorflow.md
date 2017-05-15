@@ -61,3 +61,59 @@ For data between Tasks, communication over gRPC(TCP) and RDMA(converged Ethernet
 
 Then python prepare the feed, fetch list, and transmit to backend Session.Run, the backend cut the full-compute-graph, and got client graph. The runtime will start devices allocation algorithm, if the node cross the deivces, split the edge and insert the SEND/RECV node. At last, register the Partition graph to related devices and start to run.
 ![Run step](http://img.blog.csdn.net/20170321160648861)
+
+-------------------------
+
+### Graph
+Tensorflow convert the topo structure to one compute graph, each node can be a kind of OP.
+
+###### GraphDef Protobuf definition
+```
+GraphDef (core/framework/graph.proto) -> core/framework/*.proto
+  - NodeDef: node
+      - string:                 name
+      - string:                 op
+      - string:                 input
+      - string:                 device
+      - map<string, AttrValue>: attr
+  - FunctionDefLibrary: library
+      - FunctionDef: function
+          - OpDef: signature
+          - Node:  node
+              - string:                 ret
+              - string:                 op
+              - string:                 arg
+              - string:                 dep
+              - map<string, AttrValue>: attr
+      - GradientDef: gradient
+          - string: function_name
+          - string: gradient_name
+
+Graph => GraphDef      Graph::ToGraphDef()                  tensorflow/core/graph/graph.cc
+GraphDef => Graph      ConvertGraphDefToGraph()             tensorflow/core/graph/graph_constructor.cc
+Node => NodeDef        GraphConstructor::MakeNode(node_def) tensorflow/core/graph/graph_constructor.cc
+
+Graph tensorflow
+Graph tensorflow/core/graph/graph.h
+  - Node: nodes_
+      - int:        id_
+      - int:        cost_id_
+      - NodeClass:  class_
+      - bool:       is_host_send_
+      - bool:       is_host_recv_
+      - EdgeSet:    in_edges_
+      - EdgeSet:    out_edges_
+      - Properties: props_
+      - string:     assigned_device_name_
+  - Edge: edges_
+      - Node: src_
+      - Node: dst_
+      - int:  id_
+      - int:  src_output_
+      - int:  dst_input_
+  - Node: free_nodes_
+  - Edge: free_edges_
+  - OpRegisterInterface: ops_
+  - ToGraphDef()
+ 
+```
