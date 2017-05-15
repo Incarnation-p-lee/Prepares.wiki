@@ -89,9 +89,9 @@ GraphDef (core/framework/graph.proto) -> core/framework/*.proto
           - string: function_name
           - string: gradient_name
 
-Graph => GraphDef      Graph::ToGraphDef()                  tensorflow/core/graph/graph.cc
-GraphDef => Graph      ConvertGraphDefToGraph()             tensorflow/core/graph/graph_constructor.cc
-Node => NodeDef        GraphConstructor::MakeNode(node_def) tensorflow/core/graph/graph_constructor.cc
+Graph => GraphDef Graph::ToGraphDef()                  tensorflow/core/graph/graph.cc
+GraphDef => Graph ConvertGraphDefToGraph()             tensorflow/core/graph/graph_constructor.cc
+Node => NodeDef   GraphConstructor::MakeNode(node_def) tensorflow/core/graph/graph_constructor.cc
 
 Graph tensorflow
 Graph tensorflow/core/graph/graph.h
