@@ -120,7 +120,7 @@ Graph tensorflow/core/graph/graph.h
 
 Graph can be executed by any node with feed, and the output node with fetch.
 ![Partial Graph](https://pic1.zhimg.com/v2-6924ff81e755b24b500263ed76d73a3c_b.png)
-```
+```python
 result = sess.run(f, feed_dict = {c: input})
 ```
 Graph partial execution will find the minimum-transitive-closure of feed and fetch node. That can be a kind of subgraph.
@@ -130,4 +130,83 @@ Graph partial execution will find the minimum-transitive-closure of feed and fet
 ###### Graph Device Allocation
 Each node of graph has one device number, indicate that the device will executing the node. Tensorflow has automatically algorithm for allocating devices.
 
-__Simple Placer__
+##### Distributed Tensorflow
+1. Distributed Tensorflow create a cluster of Tensorflow servers.
+2. A Tensorflow __cluster__ is a set of __task__, that participate in the distributed execution of Graph.
+3. Each __task__ is a instance of tr.train.Server
+4. Each Tensorflow __server__ contains a __master__(for creating session), and a __worker__(for executing OP) in the graph.
+5. A __cluster__ can also be divided into one or more __jobs__, where each contains one or more __task__.
+6. Cluster's __tasks__ will communicate with each other for sync, parameters update, ..etc.
+
+To create a __cluster__, you can start one Tensorflow __server__ per-task in the cluster. Each __task__ typically runs on a different machine, in each __task__:
+1. Create a tf.train.ClusterSpec, describes all of the tasks in the cluster. This should be the same for each __task__.
+2. Create a tf.train.Server, and passing the f.train.ClusterSpec to the constructor, and identifying the local task with a __job__ name and __task__ index.
+
+###### Create A tf.train.ClusterSpec
+The cluster specification dictionary maps job names to lists of network address.
+```python
+tf.train.ClusterSpec({"local": ["localhost:2222", "localhost:2223"]})
+# Available Tasks
+# /job:local/task:0
+# /job:local/task:1
+
+tf.train.ClusterSpec({
+    "work": [
+        "worker_0.example.com:2222",
+        "worker_1.example.com:2222",
+        "worker_2.example.com:2222",
+    ],
+    "ps": [
+        "ps_0.example.com:2222",
+        "ps_1.example.com:2222",
+    ],
+# Available Tasks
+# /job:worker/task:0
+# /job:worker/task:1
+# /job:worker/task:2
+# /job:ps/task:0
+# /job:ps/task:1
+```
+
+###### Create A tf.train.Server
+Each __task__ is a instance of tr.train.Server. A tf.trains.Server object contains a set of local devices, and A set of connections to other tasks in its tf.train.ClusterSpec. Also tf.train.Server contains a tf.Session for distributed computation.
+
+Each tf.train.Server is a member of a specific named job, and has a task index with that job. A server can communicate with any other server in the cluster.
+```python
+# In task 0:
+cluster = tf.train.ClusterSpec({"local": ["localhost:2222", "localhost:2223"]})
+server = tf.train.Server(cluster, job_name="local", task_index=0)
+
+# In task 1:
+cluster = tf.train.ClusterSpec({"local": ["localhost:2222", "localhost:2223"]})
+server = tf.train.Server(cluster, job_name="local", task_index=1)
+```
+###### Specifying distributed devices in your module
+To place OP on a particular process, with tf.device function
+```python
+with tf.device("/job:ps/task:0"):
+  weights_1 = tf.Variable(...)
+  biases_1 = tf.Variable(...)
+
+with tf.device("/job:ps/task:1"):
+  weights_2 = tf.Variable(...)
+  biases_2 = tf.Variable(...)
+
+with tf.device("/job:worker/task:7"):
+  input, labels = ...
+  layer_1 = tf.nn.relu(tf.matmul(input, weights_1) + biases_1)
+  logits = tf.nn.relu(tf.matmul(layer_1, weights_2) + biases_2)
+  # ...
+  train_op = ...
+
+with tf.Session("grpc://worker7.example.com:2222") as sess:
+  for _ in range(10000):
+    sess.run(train_op)
+```
+
+###### Replicated Training
+For distributed tensorflow, or __Data Paralellism__, involved multiple tasks in a worker job, and training the same model on different mini-batches of data, updating shared parameters hosted in one or more task in a ps job. Possible approaches include but not limited to:
+1. In-graph replication: The client build a single tf.Graph contains one set of parameters(in variable node pinned to /job:worker), and copied multiple times of the module(each pinned to different task in /job:work)
+2. Between-graph replication: there is a separate client for each /job:worker task. Each client build a similar graph containing the parameters(pinned to /job:ps), and a single copy of the computation part of the module, pinned to the local task in /job:worker.
+3. Asynchronous training: each replication of graph has an independent training loop, that executes without coordination
+4. Synchronous training: All of replication read the same value for current parameters, compute gradients in parallel, and apply them together.
