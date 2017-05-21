@@ -210,3 +210,75 @@ For distributed tensorflow, or __Data Paralellism__, involved multiple tasks in 
 2. Between-graph replication: there is a separate client for each /job:worker task. Each client build a similar graph containing the parameters(pinned to /job:ps), and a single copy of the computation part of the module, pinned to the local task in /job:worker.
 3. Asynchronous training: each replication of graph has an independent training loop, that executes without coordination
 4. Synchronous training: All of replication read the same value for current parameters, compute gradients in parallel, and apply them together.
+
+--------------
+
+### Distributed Session::Run()
+```c++
+// tensorflow/core/distributed_runtime/rpc/grpc_session.cc
+Status GrpcSession::Run() 
+    Status GrpcSession::Run()
+        RunStepRequest::add_feed()   <- inputs
+        RunStepRequest::add_fetch()  <- output_tensor_names
+        RunStepRequest::add_target() <- target_node_names
+        Status GrpcSession::RunProto()
+            // tensorflow/core/distributed_runtime/rpc/grpc_remote_master.cc
+            GrpcRemoteMaster::Status RunStep()
+                // tensorflow/core/distributed_runtime/rpc/grpc_master_service_impl.cc
+                ::grpc::Status MasterService::Stub::RunStep()
+                //
+                // no idea here.
+                //
+                    // tensorflow/core/distributed_runtime/rpc/grpc_master_service.cc
+                    void RunStepHandler()
+                        // tensorflow/core/distributed_runtime/master.cc
+                        void Master::RunStep()
+                            // tensorflow/core/distributed_runtime/master_session.cc
+                            Status MasterSession::Run()
+                                Status MasterSession::DoRunWithLocalExecution()
+                                    Status MasterSession::BuildAndRegisterPartitions()
+                                        Status MasterSession::ReffedClientGraph::RegisterPartitions()
+                                            Status MasterSession::ReffedClientGraph::DoBuildPartitions()
+                                                // tensorflow/core/graph/graph_partition.cc
+                                                Status Partition()
+                                            Status MasterSession::ReffedClientGraph::DoRegisterPartitions()
+                                    Status MasterSession::ReffedClientGraph::RunPartitions()
+                                        // tensorflow/core/distributed_runtime/rpc/grpc_remote_worker.cc
+                                        void RunGraphAsync()
+                                            void IssueRequest()
+                                            //
+                                            // no idea
+                                            //
+                                                // tensorflow/core/distributed_runtime/rpc/grpc_worker_service.cc
+                                                void RunGraphHandler()
+                                                    void Schedule()
+                                                        // tensorflow/core/lib/core/threadpool.cc
+                                                        void ThreadPool::Schedule()
+                                                            // tensorflow/core/distributed_runtime/worker.cc
+                                                             void Worker::RunGraphAsync()
+                                                                 void Worker::DoRunGraph()
+                                                                     // tensorflow/core/distributed_runtime/graph_mgr.cc
+                                                                     void GraphMgr::ExecuteAsync()
+                                                                         Rendezvous* rendezvous = worker_env_->rendezvous_mgr->Find(step_id);
+                                                                         Status s = SendInputsToRendezvous(rendezvous, in);
+                                                                         void GraphMgr::StartParallelExecutors()
+                                                                             // tensorflow/core/distributed_runtime/graph_mgr.cc
+                                                                             ExecutorBarrier* barrier = new ExecutorBarrier()
+                                                                                 void GraphMgr::BuildCostModel()
+                                                                             args.runner = std::bind(&thread::ThreadPool::Schedule, pool, _1);
+                                                                             for (const auto& unit : item->units) { unit.root->RunAsync(args, barrier->Get()); }
+                                                                                 // tensorflow/core/common_runtime/executor.cc
+                                                                                 // tensorflow/core/common_runtime/device.h
+                                                                                 virtual Status FillContextMap()
+                                                                                 // tensorflow/core/common_runtime/executor.cc
+                                                                                 void ExecutorState::ScheduleReady()
+                                                                                     for (auto& tagged_node : ready) { runner_([=]() { Process(tagged_node, scheduled_usec); }); }
+                                                                                      void ExecutorState::Process()
+                                                                                           Status ExecutorState::PrepareInputs()
+                                                                                           if (item.kernel_is_async) {
+                                                                                               // Async compute
+                                                                                           } else {
+                                                                                               // Sync compute
+                                                                                           } 
+             
+```
