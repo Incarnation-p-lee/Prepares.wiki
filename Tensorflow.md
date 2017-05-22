@@ -282,3 +282,9 @@ Status GrpcSession::Run()
                                                                                            } 
              
 ```
+
+#### Directed Session::Run()
+![Directed Session](http://readcode.b0.upaiyun.com/attach/image/20160613/1465822198662340183.jpg)
+
+#### Distributed Session::Run()
+![Distributed Session](http://readcode.b0.upaiyun.com/attach/image/20160613/1465822256164331713.jpg)
