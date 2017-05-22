@@ -217,11 +217,16 @@ For distributed tensorflow, or __Data Paralellism__, involved multiple tasks in 
 ```c++
 // tensorflow/core/distributed_runtime/rpc/grpc_session.cc
 Status GrpcSession::Run() 
-    Status GrpcSession::Run()
+    Status GrpcSession::RunHelper()
         RunStepRequest::add_feed()   <- inputs
         RunStepRequest::add_fetch()  <- output_tensor_names
         RunStepRequest::add_target() <- target_node_names
         Status GrpcSession::RunProto()
+            // tensorflow/core/distributed_runtime/local_master.cc 
+            tensorflow::LocalMaster::RunStep ()
+                // tensorflow/core/distributed_runtime/master.cc
+                tensorflow::Master::RunStep()
+
             // tensorflow/core/distributed_runtime/rpc/grpc_remote_master.cc
             GrpcRemoteMaster::Status RunStep()
                 // tensorflow/core/distributed_runtime/rpc/grpc_master_service_impl.cc
