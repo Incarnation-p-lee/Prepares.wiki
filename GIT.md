@@ -1,4 +1,4 @@
-####Local Git
+#### Local Git
 ```git
 git config
     git config --global user.name
@@ -16,7 +16,7 @@ git diff
 ```
 
 ---------------------
-####Remote git
+#### Remote git
 
 ```git
 git remote
@@ -78,7 +78,7 @@ git ls-files
 
 -------------------
 
-####Git History
+#### Git History
 
 ```git
 git log
@@ -113,7 +113,7 @@ git bisect
 
 ---------------------
 
-###Git Advanced Branch
+### Git Advanced Branch
 
 ```git
 git merge
@@ -150,7 +150,7 @@ git cherry
 
 -----------------
 
-####Rewriting History and Disaster Recovery
+#### Rewriting History and Disaster Recovery
 
 ```git
 git reflog
@@ -170,7 +170,7 @@ git filter-branch
 ```
 
 ------------------------------
-####Advanced Git
+#### Advanced Git
 
 ```git
 git config
@@ -198,7 +198,7 @@ git submodule
 ```
 
 ------------------
-####Hosting Git Repository
+#### Hosting Git Repository
 
 ```git
 git init
@@ -214,7 +214,7 @@ git instaweb
 
 --------------------------
 
-####Git Build Local Server
+#### Git Build Local Server
 ```shell
 adduser git
 mkdir /xxx/xxx/xxx/xxx.git, and cd to that dir.
@@ -230,7 +230,7 @@ git merge origin/master
 
 ---------------------------
 
-####Git SendEmail
+#### Git SendEmail
 
 ```shell
 # Use msmtp as smtpserver
