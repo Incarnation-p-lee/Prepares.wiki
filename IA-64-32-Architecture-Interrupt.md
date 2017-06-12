@@ -1,4 +1,4 @@
-###Ovreall
+### Ovreall
 System level architecture consist of a set of __registers__, __data structures__, and __instructions__ designed to support basic system level operations include but no limited to: 
 
 1. Memory management
@@ -8,7 +8,7 @@ System level architecture consist of a set of __registers__, __data structures__
 
 ![System Level Registers and Data Structure](https://github.com/Incarnation-p-lee/Prepares/blob/master/images/System-level%20register%20and%20data%20structure.png)
 
-###Interrupt
+### Interrupt
  
 #####Interrupt, also known as exception, traps and gate or break-point.
 1. An interrupt is an event which cause the processor to pause execution, save state, switch to a handler for this event
@@ -38,7 +38,7 @@ System level architecture consist of a set of __registers__, __data structures__
       3. The internal hardware interrupt are exception
    3. Software interrupt cause internal hardware interrupt as jump to system call.
 
-#####Software design for dealing with interrupt
+##### Software design for dealing with interrupt
 1. Always has two main task, configuration and handling.
    1. Configuration
       1. Specifying which function should be call, setup privilege levels…
@@ -73,18 +73,18 @@ System level architecture consist of a set of __registers__, __data structures__
 1. One phenomenon that often catches developers out is spurious interrupts These are also known as ghost interrupts because they do not originate from a device, the processor or software.
 2. The most likely cause of such an interrupt is electrical interference causing the interrupt line to appear to signal an interrupt when it hasn't.
  
-#####Device interrupt
+##### Device interrupt
 1. Device interrupts require device specific handling.
 2. Device interrupts are usually grouped by type. That is to say, all devices of a given category will trigger the same __IRQ__ number and thus the same interrupt on the processor.
 3. Device interrupt numbers are often programmable and can be found by inspecting the device's configuration at runtime.
   
-#####Exception
+##### Exception
 1. Exception interrupts fall into three categories:
    1. Expected, page fault.
    2. Unexpected but recoverable, 
    3. Unexpected and irrecoverable
  
-#####System call
+##### System call
 1. System calls are the most frequent use of software interrupt
 2. They are the primary way for a program to make calls to the kernel. They are normally triggered by using a special interrupt instruction, __int 3__.
 3. These are usually called interrupt gates because programs run in privilege ring 3.
@@ -92,12 +92,12 @@ System level architecture consist of a set of __registers__, __data structures__
 5. The interrupt instruction will also specify which interrupt number to invoke. This number is kernel-specific and decided by whoever developed the kernel.
 6. On Linux the interrupt number (vector) on x86 and x64 systems is 0x80 (128). On Windows the vector is 0x2E (46).
  
-#####Interrupt handler
+##### Interrupt handler
 1. Not attempt to allocate memory.
 2. Must be programmed to be thread-safe
 3. Since some interrupts require more complex processing which will require allocating memory, there has to be a method of handling interrupts that won't block programs. This technique is called deferred interrupts.
 
-#####IRQs, Interrupt Request
+##### IRQs, Interrupt Request
 1. __IRQs__ are methods (/routines) which execute when an interrupt from a device occurs
 2. __IRQs__ are usually mapped to a fixed or programmable set of __ISRs__, in one contiguous block
 3. Thus __IRQ__ numbers do not match the __ISR__ numbers which actually handle them
@@ -112,7 +112,7 @@ System level architecture consist of a set of __registers__, __data structures__
       2. Or, the __IRQ__ will immediately reoccur every time the kernel attempts to return from the interrupt.
    2. A single __IRQ__ occurs once and then all __IRQ__ are blocked.
 
-#####Hardware interrupt line
+##### Hardware interrupt line
 1. A processor generally only has one physical interrupt line, so need interrupt controller.
 2. Interrupt controllers come in many variations, since they are all board specific.
 3. X86 programmable Interrupt Controller, __PIC__
